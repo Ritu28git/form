@@ -100,6 +100,7 @@ function getBaseUrl(req) {
   if (process.env.BASE_URL && !/^http:\/\/localhost/i.test(process.env.BASE_URL)) {
     return process.env.BASE_URL.replace(/\/$/, '');
   }
+  if (process.env.URL) return process.env.URL.replace(/\/$/, '');
   if (IS_VERCEL && req.get('host')) {
     return `${req.protocol}://${req.get('host')}`;
   }
