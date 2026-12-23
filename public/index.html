@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>APNA TRAINING CENTER - Admission Form</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div class="page-shell">
+      <main class="form-container" aria-label="Apna Training Center Admission Form">
+        <!-- Step Progress Indicator -->
+        <nav class="step-progress" aria-label="Form progress">
+          <ol class="progress-list">
+            <li class="progress-item is-active" data-step-indicator="1" aria-current="step">
+              <span class="progress-dot">1</span>
+              <span class="progress-label">Details</span>
+            </li>
+            <li class="progress-item" data-step-indicator="2">
+              <span class="progress-dot">2</span>
+              <span class="progress-label">Payment</span>
+            </li>
+            <li class="progress-item" data-step-indicator="3">
+              <span class="progress-dot">3</span>
+              <span class="progress-label">Verify</span>
+            </li>
+          </ol>
+        </nav>
+
+        <!-- ==================== PAGE 1: STUDENT DETAILS ==================== -->
+        <section id="step-1" class="form-step" aria-labelledby="step1-heading">
+          <header class="form-header">
+            <div class="header-top">
+              <div class="brand-row">
+                <div class="brand-badge brand-badge--circle" aria-hidden="true">
+                  <!-- Book + Graduation Cap Icon -->
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 6.5C2 5.4 2.9 4.5 4 4.5h5.5c1.4 0 2.5 1.1 2.5 2.5v11.5c0-.8-.7-1.5-1.5-1.5H4c-1.1 0-2-.9-2-2V6.5z"/>
+                    <path d="M22 6.5c0-1.1-.9-2-2-2h-5.5C13.1 4.5 12 5.6 12 7v11.5c0-.8.7-1.5 1.5-1.5H20c1.1 0 2-.9 2-2V6.5z"/>
+                    <path d="M8 18.5l4 2.5 4-2.5"/>
+                  </svg>
+                </div>
+                <div class="brand-text">
+                  <h1 id="step1-heading" tabindex="-1">APNA TRAINING CENTER</h1>
+                  <div class="subtitle-row">
+                    <span class="subtitle">Admission Form</span>
+                    <span class="page-pill">Page 1</span>
+                  </div>
+                </div>
+              </div>
+              <div class="menu-wrapper">
+                <button type="button" class="icon-menu-btn" aria-label="Form options" aria-expanded="false" aria-controls="form-menu-1">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <circle cx="12" cy="5" r="1.8"/>
+                    <circle cx="12" cy="12" r="1.8"/>
+                    <circle cx="12" cy="19" r="1.8"/>
+                  </svg>
+                </button>
+                <div id="form-menu-1" class="header-dropdown" hidden>
+                  <button type="button" class="menu-reset-btn">Start Fresh Form</button>
+                </div>
+              </div>
+            </div>
+            <p class="header-desc">Please fill in your details carefully. All fields are required.</p>
+          </header>
+
+          <form id="page1-form" class="form-body" method="POST" action="/api/applications" novalidate>
+            <div class="timing-notice" role="note">
+              <strong>Verification Code Timing Notice:</strong> OTP verification codes are issued only between <strong>10:00 AM and 7:00 PM</strong> and are delivered within <strong>5 minutes</strong> after approval. If you fill out and submit this form after <strong>7:00 PM</strong> (outside 10:00 AM – 7:00 PM), you will not receive the OTP verification code at that time—it will be sent within <strong>5 minutes</strong> once working hours resume (10:00 AM – 7:00 PM).
+            </div>
+
+            <div id="page1-alert" class="form-alert" role="alert" hidden></div>
+
+            <div class="field-group">
+              <label for="nameAsPerAadhar">Name As Per Aadhar <span class="req" aria-hidden="true">*</span></label>
+              <div class="input-wrap">
+                <input
+                  type="text"
+                  id="nameAsPerAadhar"
+                  name="nameAsPerAadhar"
+                  placeholder="Enter your full name"
+                  autocomplete="name"
+                  enterkeyhint="next"
+                  minlength="2"
+                  maxlength="120"
+                  required
+                  data-error="err-nameAsPerAadhar"
+                >
+              </div>
+              <div id="err-nameAsPerAadhar" class="error-msg">
+                <span role="img" aria-label="Error">!</span> Please enter your full name as per Aadhar.
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="father">Father <span class="req" aria-hidden="true">*</span></label>
+              <div class="input-wrap">
+                <input
+                  type="text"
+                  id="father"
+                  name="father"
+                  placeholder="Enter father's name"
+                  enterkeyhint="next"
+                  minlength="2"
+                  maxlength="120"
+                  required
+                  data-error="err-father"
+                >
+              </div>
+              <div id="err-father" class="error-msg">
+                <span role="img" aria-label="Error">!</span> Please enter father's name.
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="mother">Mother <span class="req" aria-hidden="true">*</span></label>
+              <div class="input-wrap">
+                <input
+                  type="text"
+                  id="mother"
+                  name="mother"
+                  placeholder="Enter mother's name"
+                  enterkeyhint="next"
+                  minlength="2"
+                  maxlength="120"
+                  required
+                  data-error="err-mother"
+                >
+              </div>
+              <div id="err-mother" class="error-msg">
+                <span role="img" aria-label="Error">!</span> Please enter mother's name.
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="contact">Contact <span class="req" aria-hidden="true">*</span></label>
+              <div class="input-wrap has-icon">
+                <input
+                  type="tel"
+                  id="contact"
+                  name="contact"
+                  placeholder="Enter 10-digit mobile number"
+                  autocomplete="tel-national"
+                  inputmode="numeric"
+                  enterkeyhint="next"
+                  pattern="\d{10}"
+                  maxlength="10"
+                  required
+                  data-error="err-contact"
+                >
+                <span class="input-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                  </svg>
+                </span>
+              </div>
+              <div id="err-contact" class="error-msg">
+                <span role="img" aria-label="Error">!</span> Enter a valid 10-digit mobile number.
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="email">Email ID <span class="req" aria-hidden="true">*</span></label>
+              <div class="input-wrap has-icon">
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="Enter your email address"
+                  autocomplete="email"
+                  autocorrect="off"
+                  autocapitalize="none"
+                  spellcheck="false"
+                  enterkeyhint="next"
+                  required
+                  data-error="err-email"
+                >
+                <span class="input-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="4" width="20" height="16" rx="2"/>
+                    <path d="M22 6l-10 7L2 6"/>
+                  </svg>
+                </span>
+              </div>
+              <div id="err-email" class="error-msg">
+                <span role="img" aria-label="Error">!</span> Enter a valid email address (e.g. name@example.com).
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="currentAddress">Current Address <span class="req" aria-hidden="true">*</span></label>
+              <div class="input-wrap">
+                <input
+                  type="text"
+                  id="currentAddress"
+                  name="currentAddress"
+                  placeholder="Enter your current address"
+                  autocomplete="street-address"
+                  enterkeyhint="next"
+                  minlength="4"
+                  maxlength="300"
+                  required
+                  data-error="err-currentAddress"
+                >
+              </div>
+              <div id="err-currentAddress" class="error-msg">
+                <span role="img" aria-label="Error">!</span> Please enter your current address.
+              </div>
+            </div>
+
+            <div class="field-group">
+              <div class="label-with-action">
+                <label for="permanentAddress">Permanent Address <span class="req" aria-hidden="true">*</span></label>
+                <label class="inline-check">
+                  <input type="checkbox" id="sameAsCurrent">
+                  <span>Same as Current</span>
+                </label>
+              </div>
+              <div class="input-wrap">
+                <input
+                  type="text"
+                  id="permanentAddress"
+                  name="permanentAddress"
+                  placeholder="Enter your permanent address"
+                  enterkeyhint="next"
+                  minlength="4"
+                  maxlength="300"
+                  required
+                  data-error="err-permanentAddress"
+                >
+              </div>
+              <div id="err-permanentAddress" class="error-msg">
+                <span role="img" aria-label="Error">!</span> Please enter your permanent address.
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="aadharNo">Aadhar No <span class="req" aria-hidden="true">*</span></label>
+              <div class="input-wrap has-icon">
+                <input
+                  type="text"
+                  id="aadharNo"
+                  name="aadharNo"
+                  placeholder="Enter 12-digit Aadhar number"
+                  inputmode="numeric"
+                  autocorrect="off"
+                  autocapitalize="none"
+                  spellcheck="false"
+                  enterkeyhint="next"
+                  pattern="\d{12}"
+                  maxlength="12"
+                  required
+                  data-error="err-aadharNo"
+                >
+                <span class="input-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="5" width="20" height="14" rx="2"/>
+                    <circle cx="8" cy="11.5" r="2"/>
+                    <path d="M5.5 16c.6-1.3 1.5-2 2.5-2s1.9.7 2.5 2"/>
+                    <path d="M14 10h5M14 14h5"/>
+                  </svg>
+                </span>
+              </div>
+              <div id="err-aadharNo" class="error-msg">
+                <span role="img" aria-label="Error">!</span> Enter a valid 12-digit Aadhar number.
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="panCard">Pan Card <span class="req" aria-hidden="true">*</span></label>
+              <div class="input-wrap has-icon">
+                <input
+                  type="text"
+                  id="panCard"
+                  name="panCard"
+                  placeholder="Enter PAN number (e.g. ABCDE1234F)"
+                  autocorrect="off"
+                  autocapitalize="characters"
+                  spellcheck="false"
+                  enterkeyhint="done"
+                  pattern="[A-Za-z]{5}[0-9]{4}[A-Za-z]{1}"
+                  maxlength="10"
+                  required
+                  data-error="err-panCard"
+                >
+                <span class="input-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="5" width="20" height="14" rx="2"/>
+                    <circle cx="8" cy="11.5" r="2"/>
+                    <path d="M5.5 16c.6-1.3 1.5-2 2.5-2s1.9.7 2.5 2"/>
+                    <path d="M14 10h5M14 14h5"/>
+                  </svg>
+                </span>
+              </div>
+              <div id="err-panCard" class="error-msg">
+                <span role="img" aria-label="Error">!</span> Enter valid PAN number in format ABCDE1234F.
+              </div>
+            </div>
+
+            <div class="form-actions-full">
+              <button type="submit" id="page1-submit-btn" class="btn-primary btn-full" enterkeyhint="next">
+                <span>Submit</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"/>
+                  <path d="M13 6l6 6-6 6"/>
+                </svg>
+              </button>
+            </div>
+          </form>
+
+          <footer class="form-footer">
+            <div class="footer-brand">
+              <span>APNA TRAINING CENTER</span>
+              <span class="footer-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm3 8h6v2H9v-2zm0 4h6v2H9v-2z"/></svg>
+              </span>
+              <span>Forms</span>
+            </div>
+            <div class="footer-page">Page 1 of 3</div>
+          </footer>
+        </section>
+
+        <!-- ==================== PAGE 2: PAYMENT PAGE ==================== -->
+        <section id="step-2" class="form-step" aria-labelledby="step2-heading" hidden inert>
+          <header class="form-header form-header--tall">
+            <div class="header-top">
+              <div class="brand-badge brand-badge--doc" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="2" width="16" height="20" rx="2"/>
+                  <path d="M8 8h1M12 8h4M8 12h1M12 12h4M8 16h1M12 16h4"/>
+                </svg>
+              </div>
+              <div class="menu-wrapper">
+                <button type="button" class="icon-menu-btn" aria-label="Form options" aria-expanded="false" aria-controls="form-menu-2">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <circle cx="12" cy="5" r="1.8"/>
+                    <circle cx="12" cy="12" r="1.8"/>
+                    <circle cx="12" cy="19" r="1.8"/>
+                  </svg>
+                </button>
+                <div id="form-menu-2" class="header-dropdown" hidden>
+                  <button type="button" class="menu-reset-btn">Start Fresh Form</button>
+                </div>
+              </div>
+            </div>
+            <div class="header-stack">
+              <h1 id="step2-heading" tabindex="-1">APNA TRAINING CENTER</h1>
+              <p class="header-sub-lg">Payment Page 2</p>
+              <p class="header-desc">Payment details submit karein. UPI screenshot upload karein aur apna Unique ID confirm karein.</p>
+            </div>
+          </header>
+
+          <form id="page2-form" class="form-body form-body--cards" method="POST" enctype="multipart/form-data" novalidate>
+            <div class="app-summary-bar">
+              <span>Application ID: <strong id="p2-app-id">—</strong></span>
+              <button type="button" id="back-to-page1-btn" class="link-btn" enterkeyhint="previous">← Edit Details</button>
+            </div>
+
+            <div id="page2-alert" class="form-alert" role="alert" hidden></div>
+
+            <!-- Card 1: UPI Screenshot Upload -->
+            <div class="question-card">
+              <div class="question-head">
+                <label for="upiScreenshot" class="question-title">
+                  <span>UPI Screenshot</span>
+                  <svg class="inline-upload-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="17 8 12 3 7 8"/>
+                    <line x1="12" y1="3" x2="12" y2="15"/>
+                  </svg>
+                </label>
+                <span class="req" aria-hidden="true">*</span>
+              </div>
+
+              <div id="upload-dropzone" class="upload-dropzone">
+                <input
+                  type="file"
+                  id="upiScreenshot"
+                  name="upiScreenshot"
+                  accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"
+                  class="visually-hidden"
+                  data-error="err-upiScreenshot"
+                >
+                <div class="dropzone-default" id="dropzone-default">
+                  <div class="cloud-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M16 16l-4-4-4 4"/>
+                      <path d="M12 12v9"/>
+                      <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/>
+                    </svg>
+                  </div>
+                  <p class="dropzone-title">Add file</p>
+                  <p class="dropzone-sub">Upload your UPI payment screenshot</p>
+                  <button type="button" id="choose-file-btn" class="btn-outline">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                      <polyline points="17 8 12 3 7 8"/>
+                      <line x1="12" y1="3" x2="12" y2="15"/>
+                    </svg>
+                    <span>Upload file</span>
+                  </button>
+                </div>
+
+                <div class="file-preview" id="file-preview" hidden>
+                  <img id="file-thumb" class="file-thumb" alt="Uploaded UPI screenshot preview" hidden>
+                  <div class="file-meta">
+                    <span id="file-name" class="file-name"></span>
+                    <span id="file-size" class="file-size"></span>
+                  </div>
+                  <div class="file-actions">
+                    <button type="button" id="change-file-btn" class="btn-outline btn-sm">Change</button>
+                    <button type="button" id="remove-file-btn" class="link-btn link-danger">Remove</button>
+                  </div>
+                </div>
+              </div>
+              <p class="field-hint">PDF, JPG, PNG (Max 10 MB)</p>
+              <div id="err-upiScreenshot" class="error-msg">
+                <span role="img" aria-label="Error">!</span> Please upload your UPI payment screenshot (PDF, JPG, or PNG up to 10 MB).
+              </div>
+            </div>
+
+            <!-- Card 2: Payment 2000 -->
+            <div class="question-card">
+              <div class="question-head">
+                <label for="paymentAmount" class="question-title">Payment</label>
+                <span class="req" aria-hidden="true">*</span>
+              </div>
+              <div class="input-wrap has-prefix">
+                <span class="input-prefix" aria-hidden="true">₹</span>
+                <input
+                  type="text"
+                  id="paymentAmount"
+                  name="paymentAmount"
+                  value="2000"
+                  readonly
+                  inputmode="numeric"
+                  aria-describedby="payment-hint"
+                  required
+                  data-error="err-paymentAmount"
+                >
+              </div>
+              <p id="payment-hint" class="field-hint">Payment amount (₹)</p>
+              <div id="err-paymentAmount" class="error-msg">
+                <span role="img" aria-label="Error">!</span> Payment amount must be ₹2000.
+              </div>
+            </div>
+
+            <!-- Card 3: UNIQE ID -->
+            <div class="question-card">
+              <div class="question-head">
+                <label for="uniqueId" class="question-title">UNIQE ID</label>
+                <span class="req" aria-hidden="true">*</span>
+              </div>
+              <div class="input-wrap">
+                <input
+                  type="text"
+                  id="uniqueId"
+                  name="uniqueId"
+                  value="YUNI2511"
+                  placeholder="YUNI2511"
+                  autocorrect="off"
+                  autocapitalize="characters"
+                  spellcheck="false"
+                  enterkeyhint="done"
+                  aria-describedby="uniqueid-hint"
+                  required
+                  data-error="err-uniqueId"
+                >
+              </div>
+              <p id="uniqueid-hint" class="field-hint">Enter your Unique ID</p>
+              <div id="err-uniqueId" class="error-msg">
+                <span role="img" aria-label="Error">!</span> Please confirm your UNIQE ID (e.g. YUNI2511).
+              </div>
+            </div>
+
+            <div class="timing-notice" role="note">
+              <strong>Verification Code Timing Notice:</strong> OTP verification codes are sent within <strong>5 minutes</strong> during working hours (<strong>10:00 AM to 7:00 PM</strong>). Submissions made after <strong>7:00 PM</strong> will not receive the verification code after hours; the code will be delivered within <strong>5 minutes</strong> when working hours resume (10:00 AM – 7:00 PM).
+            </div>
+
+            <div class="form-actions-split">
+              <button type="submit" id="page2-submit-btn" class="btn-primary" enterkeyhint="next">
+                Submit Form
+              </button>
+              <button type="button" id="clear-page2-btn" class="link-btn">Clear form</button>
+            </div>
+          </form>
+
+          <footer class="form-footer">
+            <p class="footer-note">This form was created inside APNA TRAINING CENTER.</p>
+            <div class="footer-brand">
+              <span class="footer-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm3 8h6v2H9v-2zm0 4h6v2H9v-2z"/></svg>
+              </span>
+              <span>Forms · Page 2 of 3</span>
+            </div>
+          </footer>
+        </section>
+
+        <!-- ==================== PAGE 3: VERIFICATION PAGE ==================== -->
+        <section id="step-3" class="form-step" aria-labelledby="step3-heading" hidden inert>
+          <header class="form-header">
+            <div class="header-top">
+              <div class="brand-row">
+                <div class="brand-badge brand-badge--doc" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="4" y="2" width="16" height="20" rx="2"/>
+                    <path d="M8 8h1M12 8h4M8 12h1M12 12h4M8 16h1M12 16h4"/>
+                  </svg>
+                </div>
+                <div class="brand-text">
+                  <h1 id="step3-heading" tabindex="-1">APNA TRAINING CENTER</h1>
+                  <p class="subtitle">Page 3 Verification</p>
+                </div>
+              </div>
+              <div class="menu-wrapper">
+                <button type="button" class="icon-menu-btn" aria-label="Form options" aria-expanded="false" aria-controls="form-menu-3">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <circle cx="12" cy="5" r="1.8"/>
+                    <circle cx="12" cy="12" r="1.8"/>
+                    <circle cx="12" cy="19" r="1.8"/>
+                  </svg>
+                </button>
+                <div id="form-menu-3" class="header-dropdown" hidden>
+                  <button type="button" class="menu-reset-btn">Start Fresh Form</button>
+                </div>
+              </div>
+            </div>
+          </header>
+
+          <form id="page3-form" class="form-body verify-body" method="POST" novalidate>
+            <div id="p3-status-banner" class="status-banner status-banner--waiting" role="status" aria-live="polite">
+              <div class="status-row">
+                <span class="status-dot" aria-hidden="true"></span>
+                <div>
+                  <p class="status-title" id="p3-status-title">Waiting for Admin Approval</p>
+                  <p class="status-desc" id="p3-status-desc">
+                    Your payment details have been sent to Admin. Once Admin approves, your 4-digit Verification Code will be sent to <strong id="p3-email">—</strong>.
+                  </p>
+                </div>
+              </div>
+              <div class="status-meta">
+                <span>Application ID: <strong id="p3-app-id">—</strong></span>
+                <button type="button" id="refresh-status-btn" class="link-btn">Refresh Status</button>
+              </div>
+            </div>
+
+            <div class="timing-notice" role="note">
+              <strong>Verification Code Timing Notice:</strong> OTP verification codes are issued only between <strong>10:00 AM and 7:00 PM</strong> (within <strong>5 minutes</strong> after payment approval). If you submitted this form after <strong>7:00 PM</strong>, you will not receive the verification code after 7:00 PM—it will be sent within <strong>5 minutes</strong> during the next 10:00 AM – 7:00 PM window.
+            </div>
+
+            <div id="p3-rejected-actions" class="rejected-box" hidden>
+              <p id="p3-rejected-reason"></p>
+              <button type="button" id="reupload-payment-btn" class="btn-outline">Re-upload Payment Screenshot</button>
+            </div>
+
+            <div id="page3-alert" class="form-alert" role="alert" hidden></div>
+
+            <div class="otp-block">
+              <label for="verificationCode" class="otp-heading">Verification Code</label>
+              <p id="otp-hint" class="otp-subtext">Verification code sent after submit</p>
+
+              <!-- Single accessible input styled visually as 4 separate boxes -->
+              <div class="otp-box-wrapper" id="otp-box-wrapper">
+                <div class="otp-visual-boxes" aria-hidden="true">
+                  <div class="otp-slot" data-slot="0"></div>
+                  <div class="otp-slot" data-slot="1"></div>
+                  <div class="otp-slot" data-slot="2"></div>
+                  <div class="otp-slot" data-slot="3"></div>
+                </div>
+                <input
+                  type="text"
+                  id="verificationCode"
+                  name="code"
+                  class="otp-real-input"
+                  inputmode="numeric"
+                  autocomplete="one-time-code"
+                  pattern="\d{4}"
+                  maxlength="4"
+                  aria-describedby="otp-hint"
+                  enterkeyhint="done"
+                  required
+                  data-error="err-verificationCode"
+                >
+              </div>
+              <div id="err-verificationCode" class="error-msg error-msg--center">
+                <span role="img" aria-label="Error">!</span> Please enter the 4-digit Verification Code.
+              </div>
+            </div>
+
+            <!-- Voluntary Paid Banking Training Declaration & Consent (shown at end before final submit) -->
+            <section class="declaration-box" aria-labelledby="decl-heading-p3">
+              <h2 id="decl-heading-p3" class="decl-title">VOLUNTARY PAID BANKING TRAINING – CANDIDATE DECLARATION</h2>
+              <p class="decl-intro">I hereby declare and confirm the following:</p>
+              <ol class="decl-list">
+                <li>I am voluntarily opting for the Banking Training Program entirely at my own choice and free will. No one from APNA TRAINING CENTER. has forced, pressured, or compelled me to join this training.</li>
+                <li>I understand that this is a paid training program, and the applicable training fees are separate from any job placement or recruitment services.</li>
+                <li>I understand that Yunify APNA TRAINING CENTER. Ltd. does not charge candidates any fee for job opportunities or recruitment services.</li>
+                <li>I acknowledge that joining or completing this training does not guarantee any job, interview selection, or employment opportunity.</li>
+                <li>I understand that my interview performance, preparation, conduct, and final selection or rejection are entirely my own responsibility.</li>
+                <li>Yunify APNA TRAINING CENTER. shall not be responsible for my performance, interview results, rejection, or non-selection after completion of the training.</li>
+                <li>I am making this decision independently after understanding the training details, applicable fees, and terms and conditions.</li>
+                <li>I confirm that I have read and understood all the above points and voluntarily agree to participate in the training program.</li>
+              </ol>
+
+              <div class="consent-card">
+                <h3 class="consent-title">CANDIDATE CONSENT</h3>
+                <p class="consent-lead">I voluntarily agree to enrol in the paid Banking Training Program.</p>
+                <ul class="consent-meta-list">
+                  <li><span>Candidate Name:</span> <strong id="decl-p3-name">—</strong></li>
+                  <li><span>Mobile Number:</span> <strong id="decl-p3-mobile">—</strong></li>
+                  <li><span>Training Fees:</span> <strong id="decl-p3-fees">₹2000</strong></li>
+                  <li><span>Date:</span> <strong id="decl-p3-date">—</strong></li>
+                </ul>
+
+                <div class="field-group consent-sig-group">
+                  <label for="candidateSignature">Candidate Signature <span class="req" aria-hidden="true">*</span></label>
+                  <input
+                    type="text"
+                    id="candidateSignature"
+                    name="candidateSignature"
+                    placeholder="Type your full name as signature"
+                    minlength="2"
+                    maxlength="120"
+                    required
+                    data-error="err-candidateSignature"
+                  >
+                  <div id="err-candidateSignature" class="error-msg">
+                    <span role="img" aria-label="Error">!</span> Please type your full name as your Candidate Signature.
+                  </div>
+                </div>
+
+                <label class="consent-checkbox-label">
+                  <input type="checkbox" id="consentAccepted" name="consentAccepted" required>
+                  <span>I have read and understood the Voluntary Paid Banking Training – Candidate Declaration and give my consent.</span>
+                </label>
+                <div id="err-consentAccepted" class="error-msg">
+                  <span role="img" aria-label="Error">!</span> Please confirm the Candidate Declaration checkbox to submit.
+                </div>
+
+                <div class="decl-brand-foot">
+                  <strong>APNA TRAINING CENTER</strong>
+                  <p>This declaration records the candidate's voluntary participation and independent decision to join the training program.</p>
+                </div>
+              </div>
+            </section>
+
+            <div class="verify-actions">
+              <button type="submit" id="page3-submit-btn" class="btn-primary btn-pill">
+                Verify and Submit
+              </button>
+            </div>
+          </form>
+
+          <footer class="form-footer">
+            <div class="footer-brand">
+              <span>Powered by</span>
+              <span class="footer-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm3 8h6v2H9v-2zm0 4h6v2H9v-2z"/></svg>
+              </span>
+              <span>Forms · Page 3 of 3</span>
+            </div>
+          </footer>
+        </section>
+
+        <!-- ==================== SUCCESS SCREEN ==================== -->
+        <section id="step-success" class="form-step" aria-labelledby="success-heading" hidden inert>
+          <header class="form-header">
+            <div class="brand-row">
+              <div class="brand-badge brand-badge--circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </div>
+              <div class="brand-text">
+                <h1 id="success-heading" tabindex="-1">APNA TRAINING CENTER</h1>
+                <p class="subtitle">Admission Form Submitted</p>
+              </div>
+            </div>
+          </header>
+
+          <div class="form-body success-body">
+            <div class="success-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="8 12.5 11 15.5 16.5 9.5"/>
+              </svg>
+            </div>
+            <h2 class="success-title">Form Submitted Successfully!</h2>
+            <p class="success-desc">
+              Thank you. Your admission details, UPI payment, and verification code have been confirmed.
+            </p>
+
+            <dl class="receipt-card" id="receipt-details">
+              <div><dt>Application ID</dt><dd id="rec-id">—</dd></div>
+              <div><dt>Name As Per Aadhar</dt><dd id="rec-name">—</dd></div>
+              <div><dt>Email ID</dt><dd id="rec-email">—</dd></div>
+              <div><dt>Payment</dt><dd id="rec-payment">₹2000</dd></div>
+              <div><dt>UNIQE ID</dt><dd id="rec-unique">YUNI2511</dd></div>
+              <div><dt>Status</dt><dd class="badge-verified">Verified &amp; Submitted</dd></div>
+            </dl>
+
+            <section class="declaration-box declaration-box--receipt" aria-labelledby="decl-heading-rec">
+              <h3 id="decl-heading-rec" class="decl-title">VOLUNTARY PAID BANKING TRAINING – CANDIDATE DECLARATION</h3>
+              <p class="decl-intro">I hereby declare and confirm the following:</p>
+              <ol class="decl-list">
+                <li>I am voluntarily opting for the Banking Training Program entirely at my own choice and free will. No one from APNA TRAINING CENTER. has forced, pressured, or compelled me to join this training.</li>
+                <li>I understand that this is a paid training program, and the applicable training fees are separate from any job placement or recruitment services.</li>
+                <li>I understand that Yunify APNA TRAINING CENTER. Ltd. does not charge candidates any fee for job opportunities or recruitment services.</li>
+                <li>I acknowledge that joining or completing this training does not guarantee any job, interview selection, or employment opportunity.</li>
+                <li>I understand that my interview performance, preparation, conduct, and final selection or rejection are entirely my own responsibility.</li>
+                <li>Yunify APNA TRAINING CENTER. shall not be responsible for my performance, interview results, rejection, or non-selection after completion of the training.</li>
+                <li>I am making this decision independently after understanding the training details, applicable fees, and terms and conditions.</li>
+                <li>I confirm that I have read and understood all the above points and voluntarily agree to participate in the training program.</li>
+              </ol>
+
+              <div class="consent-card">
+                <h4 class="consent-title">CANDIDATE CONSENT</h4>
+                <p class="consent-lead">I voluntarily agree to enrol in the paid Banking Training Program.</p>
+                <ul class="consent-meta-list">
+                  <li><span>Candidate Name:</span> <strong id="rec-decl-name">—</strong></li>
+                  <li><span>Mobile Number:</span> <strong id="rec-decl-mobile">—</strong></li>
+                  <li><span>Training Fees:</span> <strong id="rec-decl-fees">₹2000</strong></li>
+                  <li><span>Date:</span> <strong id="rec-decl-date">—</strong></li>
+                  <li><span>Candidate Signature:</span> <strong id="rec-decl-signature">—</strong></li>
+                </ul>
+                <div class="decl-brand-foot">
+                  <strong>APNA TRAINING CENTER</strong>
+                  <p>This declaration records the candidate's voluntary participation and independent decision to join the training program.</p>
+                </div>
+              </div>
+            </section>
+
+            <div class="timing-notice" role="note">
+              <strong>Verification Code Timing Notice:</strong> OTP verification codes are sent within <strong>5 minutes</strong> during working hours (<strong>10:00 AM to 7:00 PM</strong>). Submissions made after <strong>7:00 PM</strong> will not receive the verification code after hours; the code will be delivered within <strong>5 minutes</strong> when working hours resume (10:00 AM – 7:00 PM).
+            </div>
+
+            <div class="form-actions-split">
+              <button type="button" id="print-receipt-btn" class="btn-outline">Print Receipt</button>
+              <button type="button" id="new-form-btn" class="btn-primary">Submit Another Response</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

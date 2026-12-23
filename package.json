@@ -1,0 +1,20 @@
+{
+  "name": "apna-training-center-admission-form",
+  "version": "1.0.0",
+  "description": "3-Page Admission Form with Payment Screenshot Upload, Admin Email Notification, Approval & 4-Digit Verification Code for Apna Training Center",
+  "main": "server.js",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "@upstash/redis": "^1.41.1",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "multer": "^2.5.0",
+    "nodemailer": "^6.9.16"
+  }
+}
