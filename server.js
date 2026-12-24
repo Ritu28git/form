@@ -158,8 +158,10 @@ function toSafeStudentStatus(appRecord) {
 
 // --- Student Routes ---
 
+const asyncHandler = (fn) => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
+
 // Page 1 Submit -> Create Application
-app.post('/api/applications', async (req, res) => {
+app.post('/api/applications', asyncHandler(async (req, res) => {
   const { valid, errors, clean } = validatePage1(req.body);
   if (!valid) {
     return res.status(400).json({ error: 'Please fix the highlighted fields.', errors });
@@ -188,10 +190,10 @@ app.post('/api/applications', async (req, res) => {
 
   await createApplication(record);
   res.status(201).json({ application: toSafeStudentStatus(record) });
-});
+}));
 
 // Page 1 Update (if student goes back from Page 2)
-app.put('/api/applications/:id', async (req, res) => {
+app.put('/api/applications/:id', asyncHandler(async (req, res) => {
   const existing = await getApplicationById(req.params.id);
   if (!existing) {
     return res.status(404).json({ error: 'Application not found.' });
@@ -212,10 +214,10 @@ app.put('/api/applications/:id', async (req, res) => {
   }));
 
   res.json({ application: toSafeStudentStatus(updated) });
-});
+}));
 
 // Get full application details for resume/back navigation (only if not yet verified)
-app.get('/api/applications/:id', async (req, res) => {
+app.get('/api/applications/:id', asyncHandler(async (req, res) => {
   const existing = await getApplicationById(req.params.id);
   if (!existing) {
     return res.status(404).json({ error: 'Application not found.' });
@@ -231,10 +233,10 @@ app.get('/api/applications/:id', async (req, res) => {
         : null,
     },
   });
-});
+}));
 
 // Page 2 Submit -> Upload UPI Screenshot + Payment + UNIQE ID -> Email Admin
-app.post('/api/applications/:id/payment', async (req, res) => {
+app.post('/api/applications/:id/payment', asyncHandler(async (req, res) => {
   const existing = await getApplicationById(req.params.id);
   if (!existing) {
     return res.status(404).json({ error: 'Application not found. Please fill Page 1 first.' });
@@ -310,19 +312,19 @@ app.post('/api/applications/:id/payment', async (req, res) => {
       message: 'Payment submitted! Admin has been notified and will approve & send your Verification Code shortly.',
     });
   });
-});
+}));
 
 // Page 3 Poll Status
-app.get('/api/applications/:id/status', async (req, res) => {
+app.get('/api/applications/:id/status', asyncHandler(async (req, res) => {
   const existing = await getApplicationById(req.params.id);
   if (!existing) {
     return res.status(404).json({ error: 'Application not found.' });
   }
   res.json({ application: toSafeStudentStatus(existing) });
-});
+}));
 
 // Page 3 Verify & Submit
-app.post('/api/applications/:id/verify', async (req, res) => {
+app.post('/api/applications/:id/verify', asyncHandler(async (req, res) => {
   const existing = await getApplicationById(req.params.id);
   if (!existing) {
     return res.status(404).json({ error: 'Application not found.' });
@@ -387,7 +389,7 @@ app.post('/api/applications/:id/verify', async (req, res) => {
     application: toSafeStudentStatus(updated),
     message: 'Form Submitted Successfully!',
   });
-});
+}));
 
 // --- Email-Based Admin Approval / Rejection Routes ---
 
@@ -513,6 +515,8 @@ app.get('/api/admin/quick-reject', async (req, res) => {
     </html>
   `);
 });
+
+app.use((err, _req, res, _next) => { console.error('Server error:', err); res.status(500).json({ error: err.message || 'Server error occurred.' }); });
 
 if (require.main === module) {
   app.listen(PORT, () => {
